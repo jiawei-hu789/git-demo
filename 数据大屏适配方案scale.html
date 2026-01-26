@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style lang="scss">
+    .box {
+      width: 100vw;
+      height: 100vh;
+      background: url('./src/assets/images/background.jpg') no-repeat;
+      background-size: cover;
+
+      .contaner {
+        background-color: skyblue;
+        width: 1920px;
+        height: 1080px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <div class="contaner"></div>
+  </div>
+</body>
+<script>
+  const contaner = document.querySelector('.contaner')
+  contaner.style.transform = `scale(${getscale()})`
+  function getscale(w = 1920, h = 1080) {
+    const wh = window.innerHeight / h
+    const ww = window.innerWidth / w
+    //返回缩放比例小的
+    return ww < wh ? ww : wh
+
+  }
+</script>
+
+</html>
